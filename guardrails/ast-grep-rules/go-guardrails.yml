@@ -1,0 +1,6 @@
+id: go-no-ignored-error
+language: go
+severity: error
+message: "Do not silently ignore returned error with `_`."
+rule:
+  pattern: $VAL, _ := $CALL($$$ARGS)

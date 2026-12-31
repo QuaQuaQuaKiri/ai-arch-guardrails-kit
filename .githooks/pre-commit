@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+echo "[pre-commit] Running architecture boundary gate..."
+python guardrails/check_arch_boundaries.py modules
+echo "[pre-commit] Refreshing REPO_MAP.md check..."
+python guardrails/gen_repo_map.py modules >/dev/null
+echo "[pre-commit] Running module contract tests..."
+python -m unittest discover -s tests -p "test_*.py"

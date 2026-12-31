@@ -1,0 +1,11 @@
+{
+  "allowed_deps": {
+    "pricing": [],
+    "inventory": [],
+    "shipping": ["pricing"],
+    "billing": ["pricing", "inventory", "shipping"]
+  },
+  "max_func_lines": 60,
+  "max_file_lines": 220,
+  "max_cross_module_imports": 3
+}

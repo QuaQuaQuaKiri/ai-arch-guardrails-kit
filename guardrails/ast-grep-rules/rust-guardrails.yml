@@ -1,0 +1,22 @@
+id: rust-no-prod-unwrap-or-expect
+language: rust
+severity: error
+message: "Do not use .unwrap() / .expect() in production code; propagate with ? or handle Result/Option explicitly."
+rule:
+  any:
+    - pattern: $EXPR.unwrap()
+    - pattern: $EXPR.expect($MSG)
+---
+id: rust-no-silent-let-discard
+language: rust
+severity: error
+message: "Do not silently discard Result/error with `let _ = ...;` without explicit justification."
+rule:
+  pattern: let _ = $EXPR;
+---
+id: rust-no-cross-module-internal-import
+language: rust
+severity: error
+message: "Cross-module import must go through public module facade, never `::internal::`."
+rule:
+  pattern: use crate::$MOD::internal::$$$REST;

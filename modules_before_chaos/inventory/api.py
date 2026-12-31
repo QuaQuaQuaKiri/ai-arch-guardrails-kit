@@ -1,0 +1,1 @@
+from modules_before_chaos.inventory.internal.stock_store import quick_deduct

@@ -1,0 +1,13 @@
+id: java-no-empty-catch
+language: java
+severity: error
+message: "Do not swallow exceptions in empty catch blocks."
+rule:
+  pattern: catch ($TYPE $E) {}
+---
+id: java-no-cross-internal-import
+language: java
+severity: error
+message: "Never import another domain's `.internal.` package directly."
+rule:
+  pattern: import $PKG.internal.$CLS;

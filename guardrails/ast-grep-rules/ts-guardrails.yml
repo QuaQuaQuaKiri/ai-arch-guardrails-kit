@@ -1,0 +1,16 @@
+id: ts-no-cross-internal-import
+language: typescript
+severity: error
+message: "Never import from another module's `/internal/` directory; use its public `index` or `api` export."
+rule:
+  pattern: import $$$SPEC from "$PATH"
+constraints:
+  PATH:
+    regex: "/internal/"
+---
+id: ts-no-empty-catch
+language: typescript
+severity: error
+message: "Do not swallow errors with empty catch blocks."
+rule:
+  pattern: catch ($E) {}

@@ -1,0 +1,25 @@
+id: py-no-cross-internal-import
+language: python
+severity: error
+message: "Never import another module's `internal` package directly; import its `api` facade."
+rule:
+  any:
+    - pattern: from $PKG.internal.$SUB import $$$NAMES
+    - pattern: import $PKG.internal.$SUB
+---
+id: py-no-silent-except
+language: python
+severity: error
+message: "Do not swallow exceptions silently with pass or return 0."
+rule:
+  any:
+    - pattern: |
+        try:
+          $$$BODY
+        except $ERR:
+          pass
+    - pattern: |
+        try:
+          $$$BODY
+        except Exception:
+          return 0
